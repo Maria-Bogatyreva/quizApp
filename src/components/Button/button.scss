@@ -1,0 +1,31 @@
+.button {
+  gap: 8px;
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 28px;
+  height: 48px;
+  border-radius: 12px;
+  white-space: nowrap;
+  width: fit-content;
+
+  &--primary {
+    color: var(--text-color-invert);
+    background: var(--brand-color);
+  }
+
+  &--invert {
+    background: var(--text-color-invert);
+    color: var(--brand-color);
+  }
+
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+
