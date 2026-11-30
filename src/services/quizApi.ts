@@ -26,5 +26,5 @@ export const apiSlice = createApi({
   })
 })
 
-export const {useGetQuizByIdSpecializationQuery} = apiSlice;
+export const {useGetQuizByIdSpecializationQuery, useGetSpecializationsQuery, useLazyGetQuizByIdSpecializationQuery} = apiSlice;
 

@@ -50,34 +50,14 @@ main {
 .link {
   color: var(--brand-color);
   text-decoration: underline;
+  cursor: pointer;
 
   &:hover {
     text-decoration: none;
   }
 }
 
-.button {
-  font-size: 18px;
-  line-height: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 28px;
-  height: 48px;
-  border-radius: 12px;
-  white-space: nowrap;
-  width: fit-content;
 
-  &--primary {
-    color: var(--text-color-invert);
-    background: var(--brand-color);
-  }
-
-  &--invert {
-    background: var(--text-color-invert);
-    color: var(--brand-color);
-  }
-}
 
 .container {
   padding: 0 10px;
