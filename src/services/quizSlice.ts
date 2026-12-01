@@ -14,6 +14,75 @@ const initialStateQuiz: InitialStateQuiz = {
   isFinished: false
 }
 
+const isQuizQuestion = (value: unknown): value is QuizQuestion => {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    !('id' in value) ||
+    typeof value.id !== 'number' ||
+    !('title' in value) ||
+    typeof value.title !== 'string' ||
+    !('shortAnswer' in value) ||
+    typeof value.shortAnswer !== 'string' ||
+    !('imageSrc' in value) ||
+    (typeof value.imageSrc !== 'string' && value.imageSrc !== null) ||
+    !('answer' in value) ||
+    (typeof value.answer !== 'boolean' && value.answer !== null) ||
+    !('questionSkills' in value) ||
+    !Array.isArray(value.questionSkills)
+  ) {
+    return false;
+  }
+
+  return value.questionSkills.every((skill: unknown) =>
+    typeof skill === 'object' &&
+    skill !== null &&
+    'id' in skill &&
+    typeof skill.id === 'number' &&
+    'title' in skill &&
+    typeof skill.title === 'string' &&
+    'imageSrc' in skill &&
+    (typeof skill.imageSrc === 'string' || skill.imageSrc === null)
+  );
+}
+
+export const isCorrectQuiz = (stringToJSON: string | null) => {
+  try {
+    if (stringToJSON === null) return undefined;
+    const correctQuiz: unknown = JSON.parse(stringToJSON)
+
+    if (typeof correctQuiz !== 'object' || correctQuiz === null) {
+      return undefined
+    }
+
+    if (
+      'questions' in correctQuiz &&
+      Array.isArray(correctQuiz.questions) &&
+      correctQuiz.questions.length > 0
+    ) {
+      if ('currentQuestionIndex' in correctQuiz &&
+          typeof correctQuiz.currentQuestionIndex === 'number' &&
+          Number.isInteger(correctQuiz.currentQuestionIndex) &&
+          correctQuiz.currentQuestionIndex >= 0 &&
+          correctQuiz.currentQuestionIndex < correctQuiz.questions.length
+      ) {
+        if ('isFinished' in correctQuiz && typeof correctQuiz.isFinished  === 'boolean') {
+          const verifiableQuestions: unknown[] = correctQuiz.questions;
+          if (verifiableQuestions.every(question => isQuizQuestion(question))) {
+            return {
+              currentQuestionIndex: correctQuiz.currentQuestionIndex,
+              questions: verifiableQuestions,
+              isFinished: correctQuiz.isFinished
+            }
+          }
+        }
+      }
+    } else return undefined
+  } catch {
+    return undefined;
+  }
+}
+
 const quizSlice = createSlice({
   name: 'quiz',
   initialState: initialStateQuiz,
