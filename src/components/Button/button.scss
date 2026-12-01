@@ -22,7 +22,13 @@
     color: var(--brand-color);
   }
 
-  &.disabled {
+  &--alert {
+    background: #FADBE3;
+    color: #A61E46;
+  }
+
+  &.disabled,
+  &:disabled {
     pointer-events: none;
     opacity: 0.5;
   }

@@ -1,5 +1,6 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {Question, QuizQuestion} from "./quizApi.types.ts";
+import type {RootState} from "../app/store.ts";
 
 interface InitialStateQuiz {
   currentQuestionIndex: number;
@@ -49,3 +50,6 @@ const quizSlice = createSlice({
 
 export const {startQuiz, answerQuestion, goToQuestion, endQuiz} = quizSlice.actions;
 export default quizSlice.reducer;
+export const selectQuestions = (state: RootState) => state.quiz.questions
+export const selectCurrentQuestionIndex = (state: RootState) => state.quiz.currentQuestionIndex
+export const selectIsFinished = (state: RootState) => state.quiz.isFinished

@@ -34,7 +34,7 @@ export interface QuestionResponse {
 }
 
 
-type PickAndAdd<T, K extends keyof T, U extends Record<string, any>> =
+type PickAndAdd<T, K extends keyof T, U extends Record<string, boolean | null>> =
   Omit<Pick<T, K>, keyof U> & U;
 
 export type QuizQuestion = PickAndAdd<Question, 'id' | 'title' | 'imageSrc' | 'shortAnswer' | 'questionSkills', { answer: boolean | null }>

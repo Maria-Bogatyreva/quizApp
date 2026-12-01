@@ -10,3 +10,6 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(apiSlice.middleware)
 })
+
+// экспорт типа store для типизации
+export type RootState = ReturnType<typeof store.getState>;
