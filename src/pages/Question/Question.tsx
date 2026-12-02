@@ -1,4 +1,4 @@
-import {Link, useNavigate, useParams} from "react-router-dom";
+import {Link, useParams} from "react-router-dom";
 import './question.scss'
 import {handleImgFailed} from "../../utils.ts";
 import DOMPurify from "dompurify";
@@ -9,7 +9,6 @@ import {useSelector} from "react-redux";
 import {selectQuestions} from "../../services/quizSlice.ts";
 
 export default function Question() {
-  const navigate = useNavigate();
   const {id} = useParams();
   const {currentData: question, error} = useGetQuestionByIdQuery(id ?? skipToken);
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -42,20 +41,17 @@ export default function Question() {
   const prevQuestion = questions[currentIndex - 1];
   const nextQuestion = questions[currentIndex + 1];
 
-  console.log('prevQuestion', prevQuestion)
-  console.log('nextQuestion', nextQuestion)
-
   return (
     <main className="question">
       <div className="container">
-        <a href="#!" className="question__back-link" onClick={(e)=> {e.preventDefault(); navigate(-1)}}>
+        <Link className="question__back-link" to={'/result'}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M12.9427 15.8082C13.0007 15.8662 13.0468 15.9352 13.0782 16.011C13.1097 16.0869 13.1258 16.1682 13.1258 16.2503C13.1258 16.3325 13.1097 16.4138 13.0782 16.4897C13.0468 16.5655 13.0007 16.6345 12.9427 16.6925C12.8846 16.7506 12.8157 16.7967 12.7398 16.8281C12.6639 16.8595 12.5826 16.8757 12.5005 16.8757C12.4184 16.8757 12.3371 16.8595 12.2612 16.8281C12.1853 16.7967 12.1164 16.7506 12.0583 16.6925L5.8083 10.4425C5.75019 10.3845 5.70409 10.3156 5.67264 10.2397C5.64119 10.1638 5.625 10.0825 5.625 10.0003C5.625 9.91821 5.64119 9.83688 5.67264 9.76101C5.70409 9.68514 5.75019 9.61621 5.8083 9.55816L12.0583 3.30816C12.1756 3.19088 12.3346 3.125 12.5005 3.125C12.6663 3.125 12.8254 3.19088 12.9427 3.30816C13.06 3.42544 13.1258 3.5845 13.1258 3.75035C13.1258 3.9162 13.06 4.07526 12.9427 4.19253L7.13409 10.0003L12.9427 15.8082Z"
               fill="currentColor"/>
           </svg>
           Назад
-        </a>
+        </Link>
         <div className="question__inner">
           <div className="question__body">
             <div className="question__body-item question__caption">

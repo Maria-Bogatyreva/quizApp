@@ -1,0 +1,60 @@
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: rgb(25 25 25 / 48%);
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+
+  @media (max-width: 375px) {
+    padding: 12px;
+  }
+}
+
+.popup {
+  position: relative;
+  width: min(100%, var(--popup-width, 480px));
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--brand-color);
+  border-radius: 24px;
+  background: var(--bg-color-accent);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 16%);
+
+  @media (max-width: 768px) {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  @media (max-width: 375px) {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg-color-accent);
+    color: var(--brand-color);
+    font-size: 24px;
+    line-height: 1;
+
+    &:hover {
+      background: #F4EDFF;
+    }
+  }
+}

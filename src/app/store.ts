@@ -10,7 +10,6 @@ try {
   preloadedStateQuiz = undefined;
 }
 
-
 export const store = configureStore({
   preloadedState: preloadedStateQuiz ? {quiz: preloadedStateQuiz} : undefined,
   reducer: {

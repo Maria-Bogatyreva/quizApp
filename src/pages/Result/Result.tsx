@@ -3,6 +3,8 @@ import {Pie, PieChart, ResponsiveContainer} from "recharts";
 import {useSelector} from "react-redux";
 import {selectQuestions} from "../../services/quizSlice.ts";
 import {Link} from "react-router-dom";
+import Popup, {PopupDescription, PopupTitle} from "../../components/Popup/Popup.tsx";
+import Button from "../../components/Button/Button.tsx";
 
 interface SkillProgress {
   title: string;
@@ -99,9 +101,58 @@ const Result = () => {
               ))}
             </ul>
           </div>
-          <button type="button" className="result__statistics-link">
-            Посмотреть статистику <span>→</span>
-          </button>
+          <Popup
+            className="statistics-dialog"
+            trigger={
+              <button type="button" className="result__statistics-link">
+                Посмотреть статистику <span>→</span>
+              </button>
+            }
+          >
+            <div className="statistics-dialog__offer">
+              <PopupTitle className="statistics-dialog__title">Станьте членом сообщества</PopupTitle>
+              <PopupDescription className="statistics-dialog__description">
+                С подпиской вы сможете отслеживать свой прогресс и получите доступ к закрытым собеседованиям.
+              </PopupDescription>
+              <ul className="statistics-dialog__features">
+                <li>Полный доступ к тренажёру</li>
+                <li>Умный режим повторения вопросов</li>
+                <li>Детальная статистика прогресса</li>
+                <li>Закрытые собеседования в топовых компаниях</li>
+              </ul>
+              <Button title="Стать участником" variant="primary" className="statistics-dialog__subscribe" disabled/>
+              <p className="statistics-dialog__trial">7 дней бесплатно</p>
+            </div>
+
+            <div className="statistics-dialog__preview">
+              <h3 className="statistics-dialog__preview-title">Пример статистики</h3>
+              <label className="statistics-dialog__metric statistics-dialog__metric--total">
+                <span className="statistics-dialog__metric-caption">Изучено 72 из 100 вопросов</span>
+                <progress className="statistics-dialog__progress" value={72} max={100}/>
+              </label>
+              <ul className="statistics-dialog__skills">
+                <li>
+                  <label className="statistics-dialog__metric">
+                    <span className="statistics-dialog__metric-caption">JavaScript <span>80%</span></span>
+                    <progress className="statistics-dialog__progress" value={80} max={100}/>
+                  </label>
+                </li>
+                <li>
+                  <label className="statistics-dialog__metric">
+                    <span className="statistics-dialog__metric-caption">React <span>65%</span></span>
+                    <progress className="statistics-dialog__progress" value={65} max={100}/>
+                  </label>
+                </li>
+                <li>
+                  <label className="statistics-dialog__metric">
+                    <span className="statistics-dialog__metric-caption">TypeScript <span>55%</span></span>
+                    <progress className="statistics-dialog__progress" value={55} max={100}/>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </Popup>
+
         </section>
 
         <section className="result__questions">
