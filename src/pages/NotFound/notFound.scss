@@ -1,0 +1,14 @@
+.notFound {
+  padding: 40px 0 64px;
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  &__inner {
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--bg-color-accent);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+  }
+}

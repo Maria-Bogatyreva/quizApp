@@ -1,16 +1,20 @@
 import {isRouteErrorResponse, useRouteError} from "react-router-dom";
+import NotFound from "../pages/NotFound/NotFound.tsx";
 
 export default function ErrorBoundary() {
   const error = useRouteError();
   if (isRouteErrorResponse(error)) {
-    // TODO: В конце реализации добавить компонент NotFound404 для ошибки со статусом 404.
+    if (error.status === 404) {
+      return <NotFound />;
+    }
+
     return (
-      <>
-        <h1>
-          {error.status} {error.statusText}
-        </h1>
-        <p>{error.data}</p>
-      </>
+      <main className="main">
+        <div className="container">
+          <h1>Не удалось открыть страницу</h1>
+          <p>Код ошибки: {error.status}</p>
+        </div>
+      </main>
     );
   } else if (error instanceof Error) {
     return (
