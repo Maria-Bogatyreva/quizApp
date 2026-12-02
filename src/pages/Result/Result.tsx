@@ -1,8 +1,8 @@
 import './result.scss'
 import {Pie, PieChart, ResponsiveContainer} from "recharts";
 import {useSelector} from "react-redux";
-import {selectQuestions} from "../../services/quizSlice.ts";
-import {Link} from "react-router-dom";
+import {selectIsFinished, selectQuestions} from "../../services/quizSlice.ts";
+import {Link, Navigate} from "react-router-dom";
 import Popup, {PopupDescription, PopupTitle} from "../../components/Popup/Popup.tsx";
 import Button from "../../components/Button/Button.tsx";
 
@@ -14,10 +14,20 @@ interface SkillProgress {
 
 const Result = () => {
   const questions = useSelector(selectQuestions);
+  const isFinished = useSelector(selectIsFinished);
   const totalQuestions = questions.length;
+
+  if (totalQuestions === 0) {
+    return <Navigate to="/interview" replace/>;
+  }
+
+  if (!isFinished) {
+    return <Navigate to="/quiz" replace/>;
+  }
+
   const knownCount = questions.filter(question => question.answer === true).length;
   const unknownCount = totalQuestions - knownCount; // В число Не знаю входят Не знаю + Не отвеченные
-  const knownPercent = totalQuestions === 0 ? 0 : Math.round(knownCount / totalQuestions * 100);
+  const knownPercent = Math.round(knownCount / totalQuestions * 100);
   const chartData = [
     {name: "Знаю", value: knownCount, fill: "var(--text-color-green)"},
     {name: "Не знаю", value: unknownCount, fill: "transparent"}
@@ -47,23 +57,21 @@ const Result = () => {
           <div className="result__panel result__panel--statistics">
             <h2 className="result__section-title">Статистика пройденных вопросов</h2>
             <div className="result__chart">
-              {totalQuestions > 0 && (
-                <ResponsiveContainer className="result__chart-svg" width="100%" height="100%">
-                  <PieChart margin={{top: 0, right: 0, bottom: 0, left: 0}} accessibilityLayer={false}>
-                    <Pie
-                      data={chartData}
-                      dataKey="value"
-                      innerRadius="82%"
-                      outerRadius="100%"
-                      startAngle={0}
-                      endAngle={-360}
-                      cornerRadius="50%"
-                      stroke="none"
-                      isAnimationActive={false}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
+              <ResponsiveContainer className="result__chart-svg" width="100%" height="100%">
+                <PieChart margin={{top: 0, right: 0, bottom: 0, left: 0}} accessibilityLayer={false}>
+                  <Pie
+                    data={chartData}
+                    dataKey="value"
+                    innerRadius="82%"
+                    outerRadius="100%"
+                    startAngle={0}
+                    endAngle={-360}
+                    cornerRadius="50%"
+                    stroke="none"
+                    isAnimationActive={false}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
               <div className="result__chart-caption">
                 <strong className="result__percent">{knownPercent}%</strong>
                 <span>Изучено</span>

@@ -13,7 +13,6 @@ const NotFound = () => {
             <h1>Страница не найдена</h1>
             <p>Вернитесь на <Link to={'/'} className="link">Главную</Link></p>
           </div>
-
         </div>
       </main>
       <Footer />

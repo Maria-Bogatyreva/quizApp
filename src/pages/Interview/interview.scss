@@ -61,6 +61,13 @@
     }
   }
 
+  &__group-error {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
   &__actions {
     display: flex;
     justify-content: flex-end;
