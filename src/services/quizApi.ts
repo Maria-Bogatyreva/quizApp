@@ -22,9 +22,18 @@ export const apiSlice = createApi({
     getQuizByIdSpecialization: builder.query<Question[], number>({
       query: (id) => `interview-preparation/quizzes/mock/new?limit=10&specialization=${id}`,
       transformResponse: (baseQueryReturnValue: QuestionResponse) => baseQueryReturnValue.questions
-    })
+    }),
+    // эндпоинт для получения одного вопроса
+    getQuestionById: builder.query<Question, string>({
+      query: (id) => `/questions/public-questions/${id}`,
+    }),
   })
 })
 
-export const {useGetQuizByIdSpecializationQuery, useGetSpecializationsQuery, useLazyGetQuizByIdSpecializationQuery} = apiSlice;
+export const {
+  useGetQuizByIdSpecializationQuery,
+  useGetSpecializationsQuery,
+  useLazyGetQuizByIdSpecializationQuery,
+  useGetQuestionByIdQuery
+} = apiSlice;
 

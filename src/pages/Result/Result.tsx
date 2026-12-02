@@ -2,6 +2,7 @@ import './result.scss'
 import {Pie, PieChart, ResponsiveContainer} from "recharts";
 import {useSelector} from "react-redux";
 import {selectQuestions} from "../../services/quizSlice.ts";
+import {Link} from "react-router-dom";
 
 interface SkillProgress {
   title: string;
@@ -107,10 +108,10 @@ const Result = () => {
           <h2 className="result__section-title">
             Список пройденных вопросов собеседования
           </h2>
-          <ul className="result__list">
+          <div className="result__list">
             {
               questions.map(question => (
-                <li key={question.id} className="result__card">
+                <Link to={`/questions/${question.id}`} key={question.id} className="result__card">
                   <img className="result__card-image" src="/images/quizQuestion.png" alt=""/>
                   <div className="result__card-content">
                     <h3 className="result__card-title">{question.title}</h3>
@@ -122,11 +123,11 @@ const Result = () => {
                       {question.answer === true ? 'Знаю' : 'Не знаю'}
                     </span>
                   </div>
-                </li>
+                </Link>
               ))
             }
 
-          </ul>
+          </div>
         </section>
       </div>
     </main>

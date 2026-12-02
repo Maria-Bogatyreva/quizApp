@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
         element: <Result />
       },
       {
-        path: 'question/:id',
+        path: 'questions/:id',
         element: <Question />
       }
     ]
